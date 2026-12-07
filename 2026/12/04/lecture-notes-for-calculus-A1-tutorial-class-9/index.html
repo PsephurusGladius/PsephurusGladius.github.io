@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>微积分A(1)第九次习题课讲义 | 白鲟鱼缸</title><meta name="author" content="白鲟"><meta name="copyright" content="白鲟"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Riemann 积分对于 [a,b] 上的有界函数 f，将区间利用分点 a&#x3D;x_0">
+<meta property="og:type" content="article">
+<meta property="og:title" content="微积分A(1)第九次习题课讲义">
+<meta property="og:url" content="https://blog.psephurusgladius.com/2026/12/04/lecture-notes-for-calculus-A1-tutorial-class-9/index.html">
+<meta property="og:site_name" content="白鲟鱼缸">
+<meta property="og:description" content="Riemann 积分对于 [a,b] 上的有界函数 f，将区间利用分点 a&#x3D;x_0">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.luogu.com.cn/upload/usericon/67952.png">
+<meta property="article:published_time" content="2026-12-04T06:01:47.000Z">
+<meta property="article:modified_time" content="2026-12-07T16:08:30.105Z">
+<meta property="article:author" content="白鲟">
+<meta property="article:tag" content="微积分">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.luogu.com.cn/upload/usericon/67952.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "微积分A(1)第九次习题课讲义",
+  "url": "https://blog.psephurusgladius.com/2026/12/04/lecture-notes-for-calculus-A1-tutorial-class-9/",
+  "image": "https://cdn.luogu.com.cn/upload/usericon/67952.png",
+  "datePublished": "2026-12-04T06:01:47.000Z",
+  "dateModified": "2026-12-07T16:08:30.105Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "白鲟",
+      "url": "https://blog.psephurusgladius.com/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://blog.psephurusgladius.com/2026/12/04/lecture-notes-for-calculus-A1-tutorial-class-9/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":-1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '微积分A(1)第九次习题课讲义',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 5.4.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="https://cdn.luogu.com.cn/upload/usericon/67952.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">16</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://cdn.luogu.com.cn/upload/image_hosting/r562ya8w.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">白鲟鱼缸</span></a><a class="nav-page-title" href="/"><span class="site-name">微积分A(1)第九次习题课讲义</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">微积分A(1)第九次习题课讲义</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-04T06:01:47.000Z" title="发表于 2026-12-04 14:01:47">2026-12-04</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-07T16:08:30.105Z" title="更新于 2026-12-08 00:08:30">2026-12-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%95%B0%E5%AD%A6/">数学</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E8%AE%B2%E4%B9%89/">讲义</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h4 id="Riemann-积分"><a href="#Riemann-积分" class="headerlink" title="Riemann 积分"></a>Riemann 积分</h4><p>对于 <script type="math/tex">[a,b]</script> 上的有界函数 <script type="math/tex">f</script>，将区间利用分点 <script type="math/tex">a=x_0<x_1<\cdots<x_m=b</script> 划分为小区间，在每个小区间内任意取代表点 <script type="math/tex">\xi_i</script>，得到 Riemann 和 <script type="math/tex">\sum_{i=1}^{m}f(\xi_i)(x_i-x_{i-1})</script>。令小区间的最大长度趋于 <script type="math/tex">0</script>，若 Riemann 和存在极限，则将此极限称为 Riemann 积分。这个极限过程中，区间划分具有任意性，即只保证区间最大长度的缩小，而不考虑区间划分的包含关系的变化，例如不考虑区间是否逐次加细；同时小区间的选点也具有任意性。为充分利用小区间选点的任意性，我们把选点推到极端情况，即每次取小区间内函数值上确界 <script type="math/tex">M_i</script> 和下确界 <script type="math/tex">m_i</script>，那么就可以得到和的上确界和下确界，它们随区间最大长度的缩小具有某种单调性（考虑区间加细的包含关系，以及公共加细的结构），可以证明一定存在极限，得到 Darboux 上积分和下积分；于是得到 Darboux 判据，即上下积分相等等价于 Riemann 可积。同时，在每个区间内定义 <script type="math/tex">\omega_i=M_i-m_i</script>，这称为区间内的振幅，上下积分相等也等价于 <script type="math/tex">\sum_{i=1}^m\omega_i(x_i-x_{i-1})</script> 收敛到 <script type="math/tex">0</script>。</p>
+<p>以下对 Riemann 可积性的进一步论述均只是补充内容，掌握最后的结论即可。</p>
+<p>要想让振幅的加权平均和收敛到 <script type="math/tex">0</script>，可以从两方面考虑：一方面，通过缩小区间长度使振幅足够小；另一方面，对于振幅无法控制得足够小的区间，使这些区间的权重之和足够小。也就是说，我们可以允许部分小区间具有较大的振幅，只要这些小区间的总长度能够任意小，而其余小区间的振幅能够任意小。形式化地讲，任取振幅幅值 <script type="math/tex">\eta>0</script>，则</p>
+<script type="math/tex; mode=display">
+\sum_{i=1}^m\omega_i(x_i-x_{i-1})=\sum_{\eta\geq \omega_i}\omega_i(x_i-x_{i-1})+\sum_{\eta<\omega_i}\omega_i(x_i-x_{i-1})\leq \eta(b-a)+M\sum_{\eta<\omega_i}(x_i-x_{i-1}),</script><p>其中 <script type="math/tex">M</script> 由 <script type="math/tex">f</script> 有界，振幅不超过上下确界之差得到。若对任意 <script type="math/tex">\eta>0</script> 都有 <script type="math/tex">\sum_{\eta<\omega_i}(x_i-x_{i-1})\to 0</script>，则就有 <script type="math/tex">\sum_{i=1}^m\omega_i(x_i-x_{i-1})\to 0</script> 成立。又有 <script type="math/tex">\sum_{\eta<\omega_i}(x_i-x_{i-1})\leq\dfrac{\sum_{i=1}^m\omega_i(x_i-x_{i-1})}{\eta}</script>，则知两收敛等价。</p>
+<p>现在专注于考察 <script type="math/tex">\sum_{\eta<\omega_i}(x_i-x_{i-1})</script>，由于考虑每个小区间自由度过高，我们希望把区间的性质转移到点上。定义点 <script type="math/tex">x</script> 处的振幅 <script type="math/tex">\omega_x(f)</script> 为 <script type="math/tex">\lim_{\delta \to0^+}\left(\sup_{t\in(x-\delta,x+\delta)\cap[a,b]} f(t)-\inf_{t\in(x-\delta,x+\delta)\cap[a,b]} f(t)\right)</script>，则点处振幅为零等价于在点处连续，而间断点集可以写成 <script type="math/tex">\bigcup_{n=1}^{\infty}D_{\frac1n}</script>，其中 <script type="math/tex">D_{\eta}=\{x\in[a,b]:\omega_x(f)>\eta\}</script>，同时有区间的振幅必定不小于其内部点的振幅（分割点有限，立刻会看到不影响判断）。因此，<script type="math/tex">D_{\frac{1}{n}}</script> 中的点一定落在振幅不小于 <script type="math/tex">\dfrac 1n</script> 的区间中，则由 <script type="math/tex">\sum_{\eta<\omega_i}(x_i-x_{i-1})\to 0</script> 可推出 <script type="math/tex">D_{\frac1n}</script> 中的点可以被总长度任意小的区间（可以就取这些 <script type="math/tex">[x_{i-1},x_{i}]</script>）覆盖。</p>
+<p>若对任意 <script type="math/tex">\varepsilon>0</script>，集合 <script type="math/tex">E</script> 中的点可被可数个总长度小于 <script type="math/tex">\varepsilon</script> 的开区间覆盖，则称 <script type="math/tex">E</script> 为零测集（也就是“零长度集”，），上述即是说 <script type="math/tex">D_{\frac1n }</script> 必定零测。相对应地，<script type="math/tex">\mathbb R</script> 上集合 <script type="math/tex">E</script> 的“长度”或称 Lesbegue 测度，就是利用可数个区间覆盖 <script type="math/tex">E</script>，这样的区间总长度的下确界；对于有限个不交区间而言，就是它们的长度和。零测集的可数并一定零测，因可由总长度不超过 <script type="math/tex">\dfrac{\varepsilon}{2^k}</script> 的区间覆盖第 <script type="math/tex">k</script> 个零测集，故 Riemann 可积意味着间断点集是零测集。反过来，若间断点集零测，可以取一列总长度不超过 <script type="math/tex">\varepsilon</script> 的开区间覆盖间断点集，并可利用有限覆盖定理证明这一列开区间以外的点在划分足够细时，其落在的区间振幅不会超过 <script type="math/tex">\eta</script>。因此，Riemann 可积当且仅当（有界且）仅在零测集上不连续，即几乎处处连续。</p>
+<p>Riemann 积分有两个组成成分，一为被积函数，一为积分区间。对被积函数而言，满足线性与保序性；对积分区间而言，满足区间可加和（非负函数的）区间单调性。</p>
+<p><strong>习题 9.1</strong> 设 <script type="math/tex">a_n=\left[\prod_{k=1}^n\left(1+\dfrac kn\right)\right]^{\frac1n}</script>，求 <script type="math/tex">\lim_{n\to\infty} a_n</script>。</p>
+<p>把级数视作 Riemann 和的极限，<script type="math/tex">\lim_{n\to\infty}\ln a_n=\lim_{n\to\infty}\dfrac1n\sum_{k=1}^n\ln\left(1+\dfrac kn\right)=\displaystyle\int_0^1\ln(1+x)\mathrm dx=2\ln 2-1</script>。则 <script type="math/tex">\lim_{n\to\infty}a_n=\dfrac{4}{\mathrm e}</script>。</p>
+<p><strong>习题 8.1</strong> 构造闭区间上没有原函数的可积函数，和有原函数但不可积的函数。</p>
+<p>前者由符号函数给出，后者由导数无界的原函数例子给出，例如 <script type="math/tex">F(x)=\begin{cases}x^2\sin\dfrac1{x^2},x\not=0\\0,x=0\end{cases}</script>，<script type="math/tex">F'(x)=\begin{cases}2x\sin\dfrac1{x^2}-\dfrac2x\cos\dfrac1{x^2},x\not=0\\0,x=0\end{cases}</script>。</p>
+<p><strong>习题 9.8</strong> 设 <script type="math/tex">f\in C(\mathbb R)</script>，证明 <script type="math/tex">\displaystyle\int_0^{2\pi}f(a\cos x+b\sin x)\mathrm dx=2\int_{-\frac\pi 2}^{\frac\pi 2}f(\sqrt{a^2+b^2}\sin x)\mathrm dx</script>。</p>
+<p>辅助角公式给出 <script type="math/tex">a\cos x+b\sin x=r\sin(x+\theta),r=\sqrt{a^2+b^2}</script>，则</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\int_0^{2\pi}f(a\cos x+b\sin x)\mathrm dx&=\int_0^{2\pi}f(r\sin(x+\theta))\mathrm dx\\
+&=\int_{\theta}^{2\pi+\theta}f(r\sin t)\mathrm dt\\
+&=\int_{-\frac\pi 2}^{\frac{3\pi}2}f(r\sin t)\mathrm dt\\
+&=\int_{-\frac\pi 2}^{\frac{\pi}2}f(r\sin t)\mathrm dt+\int_{\frac\pi 2}^{\frac{3\pi}2}f(r\sin t)\mathrm dt\\
+&=\int_{-\frac\pi 2}^{\frac{\pi}2}f(r\sin t)\mathrm dt+\int_{-\frac\pi 2}^{\frac{\pi}2}f(r\sin(\pi -u))\mathrm du\\
+&=\int_{-\frac\pi 2}^{\frac{\pi}2}f(r\sin t)\mathrm dt+\int_{-\frac\pi 2}^{\frac{\pi}2}f(r\sin t)\mathrm dt\\
+&=2\int_{-\frac\pi 2}^{\frac{\pi}2}f(r\sin t)\mathrm dt.
+\end{aligned}</script><h4 id="微积分基本定理"><a href="#微积分基本定理" class="headerlink" title="微积分基本定理"></a>微积分基本定理</h4><p>微积分基本定理是定积分计算的最主要手段，即把定积分的计算转化为不定积分的求解。</p>
+<p>设 <script type="math/tex">f</script> 在 <script type="math/tex">[a,b]</script> 上可积，则</p>
+<ul>
+<li>变上限积分 <script type="math/tex">F(x)=\displaystyle\int_{a}^xf(t)\mathrm d t,x\in[a,b]</script> 是连续函数；事实上，它是 Lipschitz 连续的，即 <script type="math/tex">|F(x)-F(y)|\leq C|x-y|</script>，也就是说函数值的变化量可以由自变量的变化量线性控制，这个概念在常微分方程部分还会用到。</li>
+<li>变上限积分 <script type="math/tex">F</script> 在 <script type="math/tex">f</script> 连续点 <script type="math/tex">x_0</script> 处可导，且导数为 <script type="math/tex">f(x_0)</script>；<script type="math/tex">f</script> 连续时，<script type="math/tex">F</script> 是 <script type="math/tex">f</script> 的一个原函数，即 <script type="math/tex">F'=f</script>，全体原函数为 <script type="math/tex">F+C</script>。</li>
+</ul>
+<p>同时，Newton-Leibnitz 公式给出，若 <script type="math/tex">f</script> 可积且具有原函数 <script type="math/tex">F</script>，则 <script type="math/tex">\displaystyle\int_a^bf(t)\mathrm dt=F(b)-F(a)</script>。</p>
+<p>对于上下限均变的积分 <script type="math/tex">G(x)=\displaystyle\int_{v(x)}^{u(x)} f(t)\mathrm d t</script>，有 <script type="math/tex">G(x)=\displaystyle\int_{a}^{u(x)}f(t)\mathrm dt-\displaystyle\int_{a}^{v(x)}f(t)\mathrm dt</script>，若 <script type="math/tex">f</script> 在相应点处连续，则 <script type="math/tex">G'(x)=u'(x)f(u(x))-v'(x)f(v(x))</script>。</p>
+<p><strong>习题 9.3 </strong> 函数 <script type="math/tex">f(x)=\dfrac{1}{1+\cos^2 x}</script> 在 <script type="math/tex">[0,2\pi]</script> 上连续，且 <script type="math/tex">f(x)\geq\dfrac12</script>，因而 <script type="math/tex">f</script> 在 <script type="math/tex">[0,2\pi]</script> 上可积，且</p>
+<script type="math/tex; mode=display">
+\int_0^{2\pi}\frac{1}{1+\cos^2 x}\mathrm dx
+\geq\int_0^{2\pi}\frac12\mathrm dx=\pi.</script><p>若利用定积分的变量替换法，或利用 Newton-Leibniz 公式计算这个积分，则有</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\int_0^{2\pi}\frac{1}{1+\cos^2 x}\mathrm dx
+&=\int_0^{2\pi}\frac{1}{2\cos^2 x+\sin^2 x}\mathrm dx
+=\int_0^{2\pi}\frac{\sec^2 x}{2+\tan^2 x}\mathrm dx\\
+&=\int_0^{2\pi}\frac{1}{2+\tan^2 x}\mathrm d\tan x
+=\left.\frac{1}{\sqrt2}\arctan\left(\frac{\tan x}{\sqrt2}\right)\right|_0^{2\pi}=0.
+\end{aligned}</script><p>请说明为什么运用变量替换法和 Newton-Leibniz 公式会得到不正确的结果，并计算这个积分。</p>
+<p>变量替换法中，变换 <script type="math/tex">t=\tan x</script> 在 <script type="math/tex">\dfrac\pi 2,\dfrac{3\pi}{2}</script> 不可导。Newton-Leibnitz 公式中，<script type="math/tex">F(x)=\dfrac{1}{\sqrt2}\arctan\left(\dfrac{\tan x}{\sqrt2}\right)</script> 在 <script type="math/tex">\dfrac\pi 2,\dfrac{3\pi}2</script> 处不连续，不是 <script type="math/tex">\dfrac{1}{1+\cos^2 x}</script> 原函数。</p>
+<p>据周期性和对称性，原积分 <script type="math/tex">I=\displaystyle\int_{0}^{2\pi}\dfrac{\mathrm dx}{1+\cos^2x}=4\displaystyle\int_{0}^{\frac\pi 2}\dfrac{\mathrm dx}{1+\cos^2x}</script>，根据变上限积分的连续性有</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+I&=4\lim_{b\to\left(\frac\pi2\right)^{-}}\int_{0}^b\dfrac{\mathrm dx}{1+\cos^2x}\\
+&=4\lim_{b\to\left(\frac\pi2\right)^{-}}\int_{0}^b\dfrac{\sec^2x}{2+\tan^2x}\mathrm dx\\
+&=4\lim_{b\to\left(\frac\pi2\right)^{-}}\int_{0}^b\dfrac{\mathrm dt}{2+t^2}\\
+&=\lim_{b\to\left(\frac\pi2\right)^{-}}\frac{4}{\sqrt2}\arctan\left(\frac{\tan b}{\sqrt2}\right)\\
+&=\sqrt2\pi.
+\end{aligned}</script><p><strong>习题 9.4</strong> 已知 <script type="math/tex">f\in C[0,+\infty),f(x)>0</script>，证明 <script type="math/tex">\varphi(x)=\dfrac{\displaystyle\int_0^xtf(t)\mathrm dt}{\displaystyle\int_0^xf(t)\mathrm dt}</script> 在 <script type="math/tex">(0,+\infty)</script> 上单调递增。</p>
+<p><script type="math/tex">\varphi'(x)=\dfrac{xf(x)\displaystyle\int_0^xf(t)\mathrm dt-f(x)\displaystyle\int_0^xtf(t)\mathrm dt}{\left(\displaystyle\int_0^xf(t)\mathrm dt\right)^2}=\dfrac{f(x)\displaystyle\int_0^x(x-t)f(t)\mathrm dt}{\left(\displaystyle\int_0^xf(t)\mathrm dt\right)^2}>0</script>、</p>
+<p><strong>习题 9.6</strong> 计算积分 <script type="math/tex">\displaystyle\int_{\mathrm e^{-2n\pi}}^1\dfrac{|\sin(\ln x)|}{x}\mathrm dx</script>。</p>
+<p>令 <script type="math/tex">t=\ln x</script>，<script type="math/tex">\displaystyle\int_{\mathrm e^{-2n\pi}}^1\dfrac{|\sin(\ln x)|}{x}\mathrm dx=\int_{-2n\pi}^0|\sin t|\mathrm dt=2n\int_{0}^\pi\sin t\mathrm dt=2n(-\cos t)|_0^{\pi}=4n</script>。</p>
+<p><strong>习题 9.7</strong> 已知 <script type="math/tex">f,g\in C[0,a],f(x)=f(a-x),g(x)+g(a-x)\equiv l</script>，证明 <script type="math/tex">\displaystyle\int_0^af(x)g(x)\mathrm dx=\dfrac l2\int_0^af(x)\mathrm dx</script>。</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\int_0^af(x)g(x)\mathrm dx&=\dfrac12\left(\int_0^af(x)g(x)\mathrm dx+\int_0^af(x)g(x)\mathrm dx\right)\\
+&=\dfrac12\left(\int_0^af(x)g(x)\mathrm dx+\int_0^af(a-x)(l-g(a-x))\mathrm dx\right)\\
+&=\dfrac12\left(\int_0^af(x)g(x)\mathrm dx+\int_0^af(t)(l-g(t))\mathrm dt\right)\\
+&=\dfrac l2\int_0^af(x)\mathrm dx.
+\end{aligned}</script><p><strong>习题 9.2</strong> 求 <script type="math/tex">\lim_{n\to \infty}\dfrac{1}{\ln n}\displaystyle\int_0^{\frac\pi 2}\dfrac{\sin^2nx}{\sin x}\mathrm dx</script>。</p>
+<p>利用 Stolz 定理，结合 <script type="math/tex">\sin^2a-\sin^2b=\sin(a+b)\sin(a-b)</script>，有</p>
+<script type="math/tex; mode=display">
+\lim_{n\to \infty}\dfrac{1}{\ln n}\displaystyle\int_0^{\frac\pi 2}\dfrac{\sin^2nx}{\sin x}\mathrm dx=\lim_{n\to\infty}\dfrac{\displaystyle\int_0^{\frac\pi2}\sin(2n+1)x\mathrm dx}{\ln\left(1+\dfrac1n\right)}=\lim_{n\to\infty}\dfrac{\dfrac{1}{2n+1}}{\dfrac{1}{n}}=\dfrac12.</script><p><strong>习题 9.9</strong> 求 <script type="math/tex">\displaystyle I_n=\int_0^{\frac\pi 4}\tan^{2n}x\mathrm dx</script>。</p>
+<p>首先令 <script type="math/tex">t=\tan x</script>，有 <script type="math/tex">I_n=\int_0^1\dfrac{t^{2n}}{1+t^2}\mathrm dt</script>，</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+I_n=\int_0^1\dfrac{t^{2n}}{1+t^2}\mathrm dt=\int_0^1\sum_{k=1}^n(-1)^{n-k}t^{2k-2}\mathrm dt+(-1)^n\int_0^1\dfrac{\mathrm dt}{1+t^2}=\sum_{k=1}^n\dfrac{(-1)^{n-k}}{2k-1}+(-1)^n\dfrac\pi4.
+\end{aligned}</script><p><strong>习题 9.10</strong> 设 <script type="math/tex">n</script> 为非负整数，求证 <script type="math/tex">\displaystyle\int_0^\pi\dfrac{\sin\left(n+\dfrac12\right)x}{\sin\left(\dfrac x2\right)}\mathrm dx=\pi</script>。</p>
+<p>记原积分为 <script type="math/tex">I_n</script>，作差可利用和差化积把 <script type="math/tex">\sin\left(\dfrac x 2\right)</script> 从分子分离出来。<script type="math/tex">I_n-I_{n-1}=\displaystyle\int_0^\pi\dfrac{2\cos nx\sin\left(\dfrac x2\right)}{\sin\left(\dfrac x2\right)}\mathrm dx=0</script>，则 <script type="math/tex">I_n=I_0=\pi</script>。</p>
+<p><strong>习题 9.11</strong> 计算欧拉积分 <script type="math/tex">\displaystyle B(m,n)=\int_0^1x^{m-1}(1-x)^{n-1}\mathrm dx</script>，<script type="math/tex">m,n\in\mathbb Z^{*}</script>。</p>
+<p>分部积分可以降低 <script type="math/tex">n</script> 的阶次，升高 <script type="math/tex">m</script> 的阶次；将 <script type="math/tex">n</script> 降到 <script type="math/tex">1</script> 后，剩下的只与 <script type="math/tex">m</script> 有关的式子很好计算。</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+B(m,n)&=\dfrac1m\int_{0}^1(1-x)^{n-1}\mathrm d(x^{m})\\
+&=\left.\dfrac{x^m(1-x)^{n-1}}{m}\right|_0^1+\dfrac{n-1}m\int_0^{1}x^{m}(1-x)^{n-2}\mathrm dx\\
+&=\dfrac{n-1}mB(m+1,n-1),
+\end{aligned}</script><p><script type="math/tex">B(m,1)=\dfrac{1}{m}</script>，则 <script type="math/tex">B(m,n)=\dfrac{(m-1)!(n-1)!}{(m+n-2)!}B(m+n-1,1)=\dfrac{(m-1)!(n-1)!}{(m+n-1)!}</script>。</p>
+<p><strong>习题 9.15</strong> 计算 (1) <script type="math/tex">\displaystyle I=\int_0^1\dfrac{\arctan x}{1+x}\mathrm dx</script>; (2) <script type="math/tex">\displaystyle J=\int_0^1\dfrac{\ln(1+x)}{1+x^2}\mathrm dx</script>。</p>
+<p>分部积分把 <script type="math/tex">I</script> 转化为 <script type="math/tex">J</script>，<script type="math/tex">\displaystyle I=\int_0^1\dfrac{\arctan x}{1+x}\mathrm dx=\left.\arctan x\ln(1+x)\right|_0^1-J=\dfrac{\pi \ln 2}{4}-J</script>。</p>
+<p>对 <script type="math/tex">J</script>，令 <script type="math/tex">x=\tan t</script>，则</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+J&=\int_0^{\frac\pi 4}\ln(1+\tan t)\mathrm dt\\
+&=\int_0^{\frac \pi 4}\ln(\cos t+\sin t)\mathrm dt-\int_0^{\frac \pi 4}\ln(\cos t)\mathrm dt\\
+&=\dfrac{\pi\ln\sqrt 2}{4}+\int_0^{\frac \pi 4}\ln\cos\left(\dfrac\pi 4-t\right) \mathrm dt-\int_0^{\frac \pi 4}\ln(\cos t)\mathrm dt\\
+&=\dfrac{\pi\ln 2}{8},
+\end{aligned}</script><p>故 <script type="math/tex">I=\dfrac{\pi \ln 2}{8}</script>。</p>
+<p><strong>习题 9.16</strong> 计算 (1) <script type="math/tex">\displaystyle I=\int_0^{\frac\pi 2}\dfrac{\cos^2 x}{\cos x+\sin x}\mathrm dx</script>; (2) <script type="math/tex">\displaystyle J=\int_0^{\frac\pi 2}\dfrac{\sin^2x}{\cos x+\sin x}\mathrm dx</script>。</p>
+<p>一方面，</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+I+J&=\int_0^{\frac\pi 2}\dfrac{\mathrm dx}{\cos x+\sin x}\\
+&=\int_0^{\frac\pi 2}\dfrac{\mathrm dx}{\sqrt2\sin\left(x+\dfrac\pi 4\right)}\\
+&=\dfrac1{\sqrt2}\int_{\frac\pi 4}^{\frac{3\pi}4}\dfrac{\mathrm dt}{\sin t}\\
+&=\dfrac{1}{\sqrt 2}\int_{\frac\pi 4}^{\frac{3\pi}4}\dfrac{-\mathrm d(\cos t)}{1-\cos^2 t}\\
+&=\left.\dfrac{1}{2\sqrt2}\ln\dfrac{1-\cos t}{1+\cos t}\right|_{\frac\pi 4}^{\frac{3\pi}4}\\
+&=\sqrt2\ln(\sqrt2+1),
+\end{aligned}</script><p>另一方面，<script type="math/tex">\displaystyle I-J=\int_0^{\frac\pi 2}(\cos x-\sin x)\mathrm dx=(\sin x+\cos x)|_{0}^{\frac\pi 2}=0</script>，故 <script type="math/tex">I=J=\dfrac{\sqrt 2}{2}\ln(\sqrt2+1)</script>。</p>
+<h4 id="积分估计"><a href="#积分估计" class="headerlink" title="积分估计"></a>积分估计</h4><p>积分估计的重要依据是保序性，其可以进一步推出中值定理等工具。利用微积分基本定理，满足条件时，可以把函数转化为导数的积分再进行估计。估计时，可以利用已经建立的积分不等式（三角不等式，Cauchy-Schwartz 不等式等），可以考虑先建立未积分的不等式再两侧积分保序，也可以考虑转化为 Riemann 和，利用离散情形的不等式通过保序性等手段得到积分不等式。</p>
+<p><strong>习题 9.5</strong> 已知函数 <script type="math/tex">f</script> 连续可导，<script type="math/tex">f(1)=1,f'(x)=\dfrac{1}{x^2+f^2(x)}(x\geq 1)</script>，证明 <script type="math/tex">\lim_{x\to+\infty}f(x)</script> 存在，且 <script type="math/tex">\lim_{x\to+\infty}f(x)\leq 1+\dfrac\pi4</script>。</p>
+<p><script type="math/tex">f'(x)>0</script>，则单调。<script type="math/tex">f(x)=1+\displaystyle\int_{1}^x\dfrac{1}{t^2+f^2(t)}\mathrm dt\leq 1+\int_1^x\dfrac{1}{1+t^2}\mathrm dt=1+\arctan x-\dfrac\pi4<1+\dfrac\pi4</script>，单调有界则收敛，由保序知满足不等式。</p>
+<p><strong>习题 9.12</strong> 已知 <script type="math/tex">f\in C^1[0,1]</script>，且 <script type="math/tex">f(0)=f(1)=0</script>。证明：<script type="math/tex">\left|\displaystyle\int_0^1f(x)\mathrm dx\right|\leq \dfrac14\max_{0\leq x\leq 1}|f'(x)|</script>。</p>
+<p>边界为 <script type="math/tex">0</script>，考虑分部积分，<script type="math/tex">\displaystyle \int_0^1f(x)\mathrm dx=(x-c)f(x)|_0^1-\int_0^1(x-c)f'(x)\mathrm dx=-\int_0^1(x-c)f'(x)\mathrm dx</script>，</p>
+<p>故 <script type="math/tex">\displaystyle\left|\int_0^1f(x)\mathrm dx\right|\leq \max_{0\leq x\leq 1}|f'(x)|\int_0^1|x-c|\mathrm dx</script>，取 <script type="math/tex">c=\dfrac12</script> 即证得。</p>
+<p><strong>习题 9.14</strong> 已知 <script type="math/tex">f\in C^1[a,b],f(a)=0</script>，证明：</p>
+<p>(1) <script type="math/tex">\max_{a\leq x\leq b}f^2(x)\leq (b-a)\displaystyle\int_a^b[f'(x)]^2\mathrm dx</script>；</p>
+<p>(2) <script type="math/tex">\displaystyle \int_a^bf^2(x)\mathrm dx\leq \dfrac{(b-a)^2}{2}\int_a^b[f'(x)]^2\mathrm dx</script>。</p>
+<p>二次不等式通常都归结到 Cauchy-Schwartz 不等式上。</p>
+<p>(1) 即证明 <script type="math/tex">f^2(x)\leq (b-a)\displaystyle\int_a^b[f'(x)]^2\mathrm dx,\forall x\in[a,b]</script>。由 <script type="math/tex">f(x)=\displaystyle \int_a^xf'(t)\mathrm dt</script>，则</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+f^2(x)&=\left|\int_a^x1\cdot f'(t)\mathrm dt\right|^2\\
+&\leq \left(\int_a^x1^2\mathrm d t\right)\left(\int_a^x[f'(t)]^2\mathrm d t\right)\\
+&=(x-a)\int_a^x[f'(t)]^2\mathrm d t\\
+&\leq (b-a)\int_a^b[f'(x)]^2\mathrm d x.
+\end{aligned}</script><p>(2) 系数就是 <script type="math/tex">x-a</script> 在 <script type="math/tex">[a,b]</script> 上的积分，结合 <script type="math/tex">\displaystyle f^2(x)\leq (x-a)\int_a^x[f'(t)]^2\mathrm dt\leq (x-a)\int_a^b[f'(t)]^2\mathrm dt</script>，两侧积分有</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\displaystyle \int_a^bf^2(x)\mathrm dx\leq \int_a^b[f'(t)]^2\mathrm dt\int_a^b(x-a)\mathrm dx= \dfrac{(b-a)^2}{2}\int_a^b[f'(x)]^2\mathrm dx.
+\end{aligned}</script><p><strong>习题 9.13</strong> 已知 <script type="math/tex">f</script> 在 <script type="math/tex">\mathbb R</script> 上二阶可导且 <script type="math/tex">f''(x)>0</script>，证明若 <script type="math/tex">\varphi</script> 在 <script type="math/tex">[0,a]</script> 连续，有 <script type="math/tex">\dfrac1a\displaystyle\int_0^af[\varphi(t)]\mathrm dt\geq f\left[\dfrac1a\int_0^a\varphi(t)\mathrm dt\right]</script>。</p>
+<p>这是凸函数的 Jensen 不等式的连续版本，可以把积分转化为 Riemann 和。</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+f\left[\dfrac1a\int_0^a\varphi(t)\mathrm dt\right]&=f\left[\int_0^{1}\varphi(ax)\mathrm dx\right]\\
+&=f\left[\lim_{n\to\infty}\sum_{k=1}^{n}\dfrac1n\varphi\left(\dfrac{ak}{n}\right)\right]\\
+&=\lim_{n\to\infty}f\left[\sum_{k=1}^{n}\dfrac1n\varphi\left(\dfrac{ak}{n}\right)\right]\\
+&\leq\lim_{n\to\infty}\dfrac1n\sum_{k=1}^n f\left[\varphi\left(\dfrac{ak}{n}\right)\right]\\
+&=\int_0^1f[\varphi(ax)]\mathrm dx\\
+&=\dfrac1a\int_0^af[\varphi(t)]\mathrm dt.
+\end{aligned}</script><p><strong>习题 9.17</strong> 已知 <script type="math/tex">f</script> 在 <script type="math/tex">[0,1]</script> 上连续且恒正，证明 <script type="math/tex">\displaystyle\ln\left(\int_0^1f(x)\mathrm dx\right)\geq \int_0^1\ln f(x)\mathrm dx</script>。</p>
+<p>只需证 <script type="math/tex">\ln\left(\dfrac{1}{n}\sum_{k=1}^nf(\xi_k)\right)\geq \dfrac1n\sum_{k=1}^n\ln f(\xi_k)</script>，这就是 <script type="math/tex">\dfrac1n\sum_{k=1}^nf(\xi_k)\geq(\prod_{k=1}^nf(\xi_k))^{\frac1n}</script>，即均值不等式。</p>
+<p><strong>习题 9.18</strong> 已知 <script type="math/tex">f</script> 在 <script type="math/tex">[0,\pi]</script> 上连续，求 <script type="math/tex">\lim_{n\to\infty}\displaystyle\int_0^{\pi}|\sin nx|f(x)\mathrm dx</script>。</p>
+<script type="math/tex; mode=display">
+\begin{aligned}
+\displaystyle\int_0^{\pi}|\sin nx|f(x)\mathrm dx&=\sum_{k=1}^n\int_{\frac{(k-1)\pi}{n}}^{\frac{k\pi}{n}}|\sin nx|f(x)\mathrm dx\\
+&=\sum_{k=1}^nf(\xi_k)\int_{\frac{(k-1)\pi}{n}}^{\frac{k\pi}{n}}|\sin nx|\mathrm dx\\
+&=\dfrac{2}{n}\sum_{k=1}^nf(\xi_k)\\
+&=\dfrac{2}{\pi}\sum_{k=1}^nf(\xi_k)\dfrac{\pi}{n}\\
+&\to\dfrac{2}{\pi}\int_{0}^{\pi}f(x)\mathrm dx. 
+\end{aligned}</script></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.psephurusgladius.com">白鲟</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.psephurusgladius.com/2026/12/04/lecture-notes-for-calculus-A1-tutorial-class-9/">https://blog.psephurusgladius.com/2026/12/04/lecture-notes-for-calculus-A1-tutorial-class-9/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.psephurusgladius.com" target="_blank">白鲟鱼缸</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%BE%AE%E7%A7%AF%E5%88%86/">微积分</a></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/11/16/lecture-notes-for-calculus-A1-tutorial-class-7/" title="微积分A(1)第七次习题课讲义"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">微积分A(1)第七次习题课讲义</div></div><div class="info-2"><div class="info-item-1">中值点与辅助函数应用中值定理时，中值点作为端点的函数，不一定连续；事实上，其也不一定唯一。不过，在区间收缩时应用，位置约束通常已经足够确定中值点的极限，此时不依赖于中值点的连续性。 习题 6.8 对可微函数 f 在区间 [0,x] 上使用 Lagrange 中值定理，\exists \theta(x)\in(0,1)，使得 f(x)-f(0)=f'(\theta(x)x)x，其中 \theta(x) 是与 f(x) 和 x 有关的量。对 f(x)=\arctan x，求 \lim_{x\to 0^+}\theta(x)。 由 \arctan x-\arctan 0=\dfrac{x}{1+(\theta(x)x)^2} 得 \theta^2(x)=\dfrac{x-\arctan x}{x^2\arctan x}，有  \lim_{x\to 0^+}\theta^2(x)=\lim_{t\to 0^+}\dfrac{\tan t-t}{t\tan^2 t}=\lim_{t\to 0^+}\dfrac{\dfrac13t^3}{t^3}=\dfrac13,则 \lim_{x\to ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/08/29/directional-derivatives-and-partial-derivatives/" title="方向导数与偏导数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-29</div><div class="info-item-2">方向导数与偏导数</div></div><div class="info-2"><div class="info-item-1">本篇讨论沿方向观察可微性的方法，借助方向导数与偏导数尝试将可微性坐标化，并讨论其与连续和可微的实际关系。最后，借助极坐标举出关系中的反例。 以下讨论均取欧氏空间上的内积及其诱导的 2-范数、距离与拓扑，g(x)=o(f(x)) 指极限过程中有 \dfrac{\Vert g(x)\Vert}{\Vert f(x)\Vert}\to 0。函数 f:\mathbb R^n\to\mathbb R 在点 x_0 处连续可定义为 f(\boldsymbol x)-f(\boldsymbol x_0)=o(1)，可微可定义为存在线性映射 A， f(\boldsymbol x)-f(\boldsymbol x_0)=A(\boldsymbol x-\boldsymbol x_0)+o(\Vert\boldsymbol x-\boldsymbol x_0\Vert)，极限过程均为 \boldsymbol x\to\boldsymbol x_0。特别地，此处的线性映射是一个线性泛函。由定义首先可知可微必定连续，这是由于 \Vert A(\boldsymbol x-\boldsymbol x_0)\...</div></div></div></a><a class="pagination-related" href="/2026/10/13/lecture-notes-for-calculus-A1-tutorial-class-2/" title="微积分A(1)第二次习题课讲义"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-13</div><div class="info-item-2">微积分A(1)第二次习题课讲义</div></div><div class="info-2"><div class="info-item-1">Cauchy 列与完备性，上下极限与子列极限（续）Cauchy 列定义为 \forall \varepsilon>0,\exists N,\forall n,m>N,|a_n-a_m|N,p\geq 1，比较指标 n,n+p），但不能限定两指标间的较强代数关系（例如限定 |n-m| 为常数）。若可以找到 |a_n-a_m| 的一个只关于单指标 n 的上界，且上界随 n 增大趋于 0，也可以说明是 Cauchy 列。 收敛数列一定是 Cauchy 列，这来源于三角不等式 |a_n-a_m|N,p\geq 1,|x_n-x_{n+p}|0，\exists N，\forall n>m>N，|x_n-x_m|=\sum_{k=m+1}^n u_kN_2,p_2\geq 1，使得 |x_{n_2}-x_{n_2+p_2}|\geq \varepsilon，如此进行 t=\left\lceil \dfrac{c}{\varepsilon}\right\rceil 次，有  \sum_{k=n_1}^{n_t+p_t-1}|x_{k+1}-x_{k}|\geq \sum_{k=1}^t|x_{...</div></div></div></a><a class="pagination-related" href="/2026/10/07/lecture-notes-for-calculus-A1-tutorial-class-1/" title="微积分A(1)第一次习题课讲义"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-07</div><div class="info-item-2">微积分A(1)第一次习题课讲义</div></div><div class="info-2"><div class="info-item-1">生成式人工智能蓬勃发展的年代，数学究竟能够带给我们什么，是值得思考的问题。对大多数习题课上的同学而言，终其一生所需要的数学，已经不会超过目前大语言模型的能力了。那么为什么要学习数学，要学习数学的哪些部分？ 我个人的看法是，数学可以加深对结构的认识，培养正确或至少是不错误的直觉；我相信，正确地学习数学可以提高研究的品味（taste）。何谓正确地学习数学？大量的计算练习不是那么重要，计算机完全能够胜任；同时，不应把追求难度较高的技巧作为学习的目标，技巧和难度很多时候意味着理解不够，正所谓“大巧不工”，正确的理解会让原本复杂的问题以自然的形式展现。不过，必要的计算需要做，一方面落实手感，另一方面可以取得课上的分数；适当的技巧需要掌握，一方面提高效率，另一方面技巧本身是一种探索，完全忽视技巧也不符合知识发展的规律。 习题课上，主要会强调三个方面的内容：第一是内在结构，即我们所讨论的内容由什么所保证，有什么视角可以改变对它们的看法，导向更普遍的内容；第二是技术思想，即为处理问题所需要的常用方法和技术，以及技术背后蕴含的一些思想；第三是特殊对象，它们是具有较好性质的具体对象，并且常常可以引向...</div></div></div></a><a class="pagination-related" href="/2026/10/19/lecture-notes-for-calculus-A1-tutorial-class-3/" title="微积分A(1)第三次习题课讲义"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-19</div><div class="info-item-2">微积分A(1)第三次习题课讲义</div></div><div class="info-2"><div class="info-item-1">集合的势我们的研究对象从数列来到了 \mathbb R 上的函数；数列是 \mathbb N 到 \mathbb R 的映射，而我们将要映射的定义域从 \mathbb N 换成 \mathbb R。为了专注于考虑映射定义域的改变意味着什么，我们首先忽略集合上的顺序、运算等结构。如果两个集合之间存在双射，那么在只考虑集合及其间的映射，而不考虑其他结构时，这两个集合是无法区分的。称两个集合是等势的，若它们之间存在一个双射。在有限的情况下，两个集合等势等价于元素个数相同。称集合是可数无穷的，若其与自然数集等势；称集合是可数的，若其是可数无穷或有限的。更形象地说，这等价于存在一个数列包含其中所有元素，也就是这个集合可以被一一列出来，可数有时也称为可列。在有的语境下，可数特指可数无穷而不包括有限，这应当很容易通过上下文区分。 自然数集自身是可数无穷的；事实上，自然数本身由 0 开始，根据每个数有唯一后继，不断取后继构造得到。偶数集是可数无穷的；一般地，任意正整数 p 的非负倍数集都是可数无穷的，因为 x\mapsto px 构成了一个自然数集到倍数集的双射。整数集是可数无穷的，因我们可以先...</div></div></div></a><a class="pagination-related" href="/2026/11/09/lecture-notes-for-calculus-A1-tutorial-class-6/" title="微积分A(1)第六次习题课讲义"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-09</div><div class="info-item-2">微积分A(1)第六次习题课讲义</div></div><div class="info-2"><div class="info-item-1">高阶导数与 Taylor 展开以下是一些便于记忆的展开式。     函数 展开式     \mathrm e^{x} 1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots   \sin x x-\dfrac{x^3}{3!}+\dfrac{x^3}{5!}+\cdots   \cos x 1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}+\cdots   \ln (1+x) x-\dfrac{x^2}2+\dfrac{x^3}{3}-\dfrac{x^4}{4}+\cdots   (1+x)^{\alpha} 1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\dfrac{\alpha(\alpha -1)(\alpha -2)}{3!}x^3+\cdots   \dfrac{1}{1-x} 1+x+x^2+x^3+\cdots     奇函数的展开式只有奇次项，偶函数的展开式只有偶次项。已知结果的光滑性时，待定系数法可以用于求解商、复合函数、隐函数等不便于直接求取的展开式。与复合函数的极限对应...</div></div></div></a><a class="pagination-related" href="/2026/10/25/lecture-notes-for-calculus-A1-tutorial-class-4/" title="微积分A(1)第四次习题课讲义"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-25</div><div class="info-item-2">微积分A(1)第四次习题课讲义</div></div><div class="info-2"><div class="info-item-1">连续点与间断点左右皆连续等价于连续，这是由于左右皆连续等价于左右极限皆存在且等于该点函数值。第一类间断点是左右极限均存在的情形，其中左右极限相等则称为可去间断点，否则称为跳跃间断点；第二类间断点是左右极限至少有一个不存在的情形，注意极限为无穷也属于此类。 \mathbb R （或开区间）上的单调函数只有第一类间断点，且都是跳跃间断点；这是由于单调有界定理保证左右极限均存在，而左右极限相等时单调性使其必然等于函数值。第二类间断点可以是整个 \mathbb R，例如在任意处均不连续的 Dirichlet 函数 D(x)=\begin{cases}1,x\in \mathbb Q\\0,x \in\mathbb R\setminus\mathbb Q\end{cases}；第一类间断点可以稠密，考虑 Riemann 函数 R(x)=\begin{cases}0,x\in\mathbb R\setminus \mathbb Q,\\\dfrac{1}{q},x=\dfrac{p}{q}\in\mathbb Q\end{cases}，其中 p,q 互质，每一个有理数点均为可去间断点，而在无...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="gitalk-container"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="https://cdn.luogu.com.cn/upload/usericon/67952.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">白鲟</div><div class="author-info-description">We are just two lost souls swimming in a fish bowl year after year. </div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">16</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/psephurusgladius"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/psephurusgladius" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:zdx23@mails.tsinghua.edu.cn" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#Riemann-%E7%A7%AF%E5%88%86"><span class="toc-text">Riemann 积分</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BE%AE%E7%A7%AF%E5%88%86%E5%9F%BA%E6%9C%AC%E5%AE%9A%E7%90%86"><span class="toc-text">微积分基本定理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%A7%AF%E5%88%86%E4%BC%B0%E8%AE%A1"><span class="toc-text">积分估计</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/04/lecture-notes-for-calculus-A1-tutorial-class-9/" title="微积分A(1)第九次习题课讲义">微积分A(1)第九次习题课讲义</a><time datetime="2026-12-04T06:01:47.000Z" title="发表于 2026-12-04 14:01:47">2026-12-04</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/16/lecture-notes-for-calculus-A1-tutorial-class-7/" title="微积分A(1)第七次习题课讲义">微积分A(1)第七次习题课讲义</a><time datetime="2026-11-16T02:55:07.000Z" title="发表于 2026-11-16 10:55:07">2026-11-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/09/lecture-notes-for-calculus-A1-tutorial-class-6/" title="微积分A(1)第六次习题课讲义">微积分A(1)第六次习题课讲义</a><time datetime="2026-11-09T05:46:02.000Z" title="发表于 2026-11-09 13:46:02">2026-11-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/05/lecture-notes-for-calculus-A1-tutorial-class-5/" title="微积分A(1)第五次习题课讲义">微积分A(1)第五次习题课讲义</a><time datetime="2026-11-05T02:08:26.000Z" title="发表于 2026-11-05 10:08:26">2026-11-05</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/25/lecture-notes-for-calculus-A1-tutorial-class-4/" title="微积分A(1)第四次习题课讲义">微积分A(1)第四次习题课讲义</a><time datetime="2026-10-25T06:18:31.000Z" title="发表于 2026-10-25 14:18:31">2026-10-25</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://cdn.luogu.com.cn/upload/image_hosting/r562ya8w.png);"><div id="footer-wrap"><div class="copyright">&copy;2019 - 2026 By 白鲟</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 5.4.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.3.5</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const commentCount = n => {
+    const isCommentCount = document.querySelector('#post-meta .gitalk-comment-count')
+    if (isCommentCount) {
+      isCommentCount.textContent= n
+    }
+  }
+
+  const initGitalk = (el, path) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGitalk = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const gitalk = new Gitalk({
+      clientID: 'Ov23liNlg9HzGZtjyqmv',
+      clientSecret: '16cbc8ab390251951a8af8eb0db2d4601a3e0c29',
+      repo: 'PsephurusGladius.github.io',
+      owner: 'PsephurusGladius',
+      admin: ['PsephurusGladius'],
+      updateCountCallback: commentCount,
+      ...option,
+      id: isShuoshuo ? path : (option && option.id) || '3fb914a5a802b8901d870e5102c9969f'
+    })
+
+    gitalk.render('gitalk-container')
+  }
+
+  const loadGitalk = async(el, path) => {
+    if (typeof Gitalk === 'function') initGitalk(el, path)
+    else {
+      await btf.getCSS('https://cdn.jsdelivr.net/npm/gitalk/dist/gitalk.min.css')
+      await btf.getScript('https://cdn.jsdelivr.net/npm/gitalk/dist/gitalk.min.js')
+      initGitalk(el, path)
+    }
+  }
+
+  if (isShuoshuo) {
+    'Gitalk' === 'Gitalk'
+      ? window.shuoshuoComment = { loadComment: loadGitalk }
+      : window.loadOtherComment = loadGitalk
+    return
+  }
+
+  if ('Gitalk' === 'Gitalk' || !false) {
+    if (false) btf.loadComment(document.getElementById('gitalk-container'), loadGitalk)
+    else loadGitalk()
+  } else {
+    window.loadOtherComment = loadGitalk
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
